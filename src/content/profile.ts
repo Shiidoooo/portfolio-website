@@ -218,7 +218,7 @@ const juniorDeveloperRole: Role = {
   period: "Sep 2026 – Present",
   highlights: [
     "Built new enterprise systems from scratch and rebuilt legacy ones from the ground up as modern Laravel/PHP full-stack web applications, covering internal and public-facing platforms end to end.",
-    "Single-handedly integrated the Paynamics payment gateway into a Laravel system, now live in production and processing real customer payments, with signed payment requests, server-side callback verification, and payment status tracking in SQL Server.",
+    "Integrated the Paynamics payment gateway end to end into a Laravel system, now live in production and processing real customer payments, with signed payment requests, server-side callback verification, and payment status tracking in SQL Server.",
     "Architect, build, and maintain Laravel REST APIs, authentication flows, and SQL integrations backed by SQL Server (sqlsrv), Oracle, and MySQL databases.",
     "Eliminated repetitive manual business processes by engineering scheduled background jobs, automated report generation, and email notification pipelines.",
     "Deploy, configure, and administer UAT and production applications on Azure Windows Server VMs and IIS, managing site bindings, server configs, and SSL/TLS certificates.",
