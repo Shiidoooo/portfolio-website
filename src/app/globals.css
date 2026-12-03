@@ -22,6 +22,7 @@
   --dot-rgb: 236 235 228;
   --aurora-opacity: 0.5;
   --grain-opacity: 0.05;
+  --stars-opacity: 0.9;
 }
 
 [data-theme="light"] {
@@ -41,6 +42,7 @@
   --dot-rgb: 22 24 19;
   --aurora-opacity: 0.22;
   --grain-opacity: 0.035;
+  --stars-opacity: 0.45;
 }
 
 /* For the few one-off colors tokens can't express in light mode. */
@@ -131,6 +133,85 @@
   background-image: radial-gradient(rgb(var(--dot-rgb) / 0.11) 1px, transparent 1px);
   background-size: 22px 22px;
   mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+}
+
+/* Starfield: three tiles of fixed "random" stars at different sizes, so the repeat
+   is hard to spot. The bright layer twinkles. Positions came from a seeded generator. */
+.stars {
+  position: absolute;
+  inset: 0;
+  opacity: var(--stars-opacity);
+}
+
+.stars-small {
+  background-size: 360px 360px;
+  background-image:
+    radial-gradient(1px 1px at 0px 331px, rgb(var(--dot-rgb) / 0.35), transparent),
+    radial-gradient(1px 1px at 76px 263px, rgb(var(--dot-rgb) / 0.42), transparent),
+    radial-gradient(1px 1px at 119px 271px, rgb(var(--dot-rgb) / 0.48), transparent),
+    radial-gradient(1px 1px at 195px 246px, rgb(var(--dot-rgb) / 0.45), transparent),
+    radial-gradient(1px 1px at 294px 87px, rgb(var(--dot-rgb) / 0.38), transparent),
+    radial-gradient(1px 1px at 255px 251px, rgb(var(--dot-rgb) / 0.29), transparent),
+    radial-gradient(1px 1px at 246px 168px, rgb(var(--dot-rgb) / 0.53), transparent),
+    radial-gradient(1px 1px at 291px 44px, rgb(var(--dot-rgb) / 0.42), transparent),
+    radial-gradient(1px 1px at 332px 248px, rgb(var(--dot-rgb) / 0.45), transparent),
+    radial-gradient(1px 1px at 208px 328px, rgb(var(--dot-rgb) / 0.52), transparent),
+    radial-gradient(1px 1px at 134px 121px, rgb(var(--dot-rgb) / 0.51), transparent),
+    radial-gradient(1px 1px at 120px 55px, rgb(var(--dot-rgb) / 0.36), transparent),
+    radial-gradient(1px 1px at 154px 106px, rgb(var(--dot-rgb) / 0.53), transparent),
+    radial-gradient(1px 1px at 201px 263px, rgb(var(--dot-rgb) / 0.52), transparent);
+}
+
+.stars-mid {
+  background-size: 560px 560px;
+  background-image:
+    radial-gradient(1.5px 1.5px at 33px 153px, rgb(var(--dot-rgb) / 0.62), transparent),
+    radial-gradient(1.5px 1.5px at 285px 236px, rgb(var(--dot-rgb) / 0.48), transparent),
+    radial-gradient(1.5px 1.5px at 509px 31px, rgb(var(--dot-rgb) / 0.55), transparent),
+    radial-gradient(1.5px 1.5px at 193px 372px, rgb(var(--dot-rgb) / 0.77), transparent),
+    radial-gradient(1.5px 1.5px at 288px 93px, rgb(var(--dot-rgb) / 0.56), transparent),
+    radial-gradient(1.5px 1.5px at 159px 204px, rgb(var(--dot-rgb) / 0.57), transparent),
+    radial-gradient(1.5px 1.5px at 186px 298px, rgb(var(--dot-rgb) / 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 131px 508px, rgb(var(--dot-rgb) / 0.58), transparent);
+}
+
+.stars-bright {
+  background-size: 470px 470px;
+  background-image:
+    radial-gradient(2px 2px at 406px 299px, rgb(var(--dot-rgb) / 0.74), transparent),
+    radial-gradient(2px 2px at 243px 237px, rgb(var(--accent-rgb) / 0.8), transparent),
+    radial-gradient(2px 2px at 442px 186px, rgb(var(--dot-rgb) / 0.77), transparent),
+    radial-gradient(2px 2px at 118px 276px, rgb(var(--dot-rgb) / 0.61), transparent),
+    radial-gradient(2px 2px at 155px 184px, rgb(var(--dot-rgb) / 0.81), transparent),
+    radial-gradient(2px 2px at 412px 52px, rgb(var(--accent-rgb) / 0.7), transparent);
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  0% {
+    opacity: calc(var(--stars-opacity) * 0.35);
+  }
+  100% {
+    opacity: var(--stars-opacity);
+  }
+}
+
+/* A faint horizon glow at the top of the page, under the stars. */
+.sky-glow {
+  background: radial-gradient(ellipse 90% 55% at 50% -10%, rgb(var(--accent-rgb) / 0.07), transparent 70%);
+}
+
+/* Logos and icons in the skills inventory sit on a tiny dot grid, echoing the page backdrop. */
+.icon-tile {
+  background-color: rgb(var(--dot-rgb) / 0.03);
+  background-image: radial-gradient(rgb(var(--dot-rgb) / 0.1) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+/* Single-colour logos drawn as a mask, filled by background-color (currentColor or a brand tint). */
+.logo-mask {
+  mask: var(--logo) center / contain no-repeat;
+  -webkit-mask: var(--logo) center / contain no-repeat;
 }
 
 .aurora-blob {
@@ -384,6 +465,7 @@ html[data-glitching] #site-header {
 
 @media (prefers-reduced-motion: reduce) {
   .aurora-blob,
+  .stars-bright,
   .marquee-track,
   .border-beam,
   .pulse-dot,

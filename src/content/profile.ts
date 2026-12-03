@@ -51,9 +51,36 @@ export type AiPillar = {
   tools: string[];
 };
 
+// How well I know a tool, shown as a tag on its card in the skills inventory.
+export type SkillLevel = "core" | "proficient" | "familiar";
+
+// Icons for skills that have no brand logo (rendered with lucide in SkillsInventory).
+export type SkillGlyph = "lock" | "shield" | "server" | "workflow" | "sparkles" | "terminal" | "plug";
+
+export type Skill = {
+  name: string;
+  level: SkillLevel;
+  logo?: string; // file name in public/logos, without .svg
+  // Single-colour logos are drawn as a mask so they stay visible in both themes;
+  // tint is the fill (a brand colour), or the text colour when left out.
+  isMono?: boolean;
+  tint?: string;
+  glyph?: SkillGlyph;
+};
+
 export type SkillGroup = {
   label: string;
-  items: string[];
+  items: Skill[];
+};
+
+export type Certification = {
+  title: string;
+  issuer: string;
+  issuerLogo: string; // file name in public/logos
+  isIssuerLogoMono?: boolean; // single-colour logo, drawn as a mask
+  issued: string;
+  credentialId?: string;
+  credentialUrl?: string;
 };
 
 export type Education = {
@@ -164,13 +191,161 @@ export const publication: Publication = {
   ],
 };
 
+// Core = what I use every day at work, proficient = shipped real projects with it, familiar = used it, can pick it back up.
 export const skillGroups: SkillGroup[] = [
-  { label: "Languages", items: ["PHP", "JavaScript", "TypeScript", "SQL", "Python", "C#", "Java", "HTML/CSS"] },
-  { label: "Frameworks", items: ["Laravel", "Symfony components", "React", "Next.js", "React Native", "Node.js", "Express", "Flask", "Tailwind CSS", "Bootstrap"] },
-  { label: "Databases", items: ["MySQL", "SQL Server", "Oracle", "PostgreSQL", "Supabase", "MongoDB", "SQLite", "Firebase"] },
-  { label: "Servers & Cloud", items: ["Microsoft Azure", "Windows Server", "IIS", "SSL/TLS", "Docker", "Vercel", "Supabase", "Cloudinary", "Firebase Auth", "Google Sign-In"] },
-  { label: "Tools & Testing", items: ["Git/GitHub", "CI pipelines (YAML)", "Postman", "Insomnia", "SSMS", "TOAD for Oracle", "MySQL Workbench", "Vitest", "Security Hardening"] },
-  { label: "AI", items: ["Claude Code", "OpenAI Codex", "Gemini", "OpenCode", "Subagents", "Agent skills", "MCP", "Gemini API", "TensorFlow Lite"] },
+  {
+    label: "Languages",
+    items: [
+      { name: "PHP", level: "core", logo: "php" },
+      { name: "SQL", level: "core", logo: "microsoftsqlserver" },
+      { name: "JavaScript", level: "core", logo: "javascript" },
+      { name: "TypeScript", level: "proficient", logo: "typescript" },
+      { name: "HTML", level: "core", logo: "html5" },
+      { name: "CSS", level: "core", logo: "css3" },
+      { name: "Python", level: "proficient", logo: "python" },
+      { name: "C#", level: "familiar", logo: "csharp" },
+      { name: "Java", level: "familiar", logo: "java" },
+    ],
+  },
+  {
+    label: "Frameworks",
+    items: [
+      { name: "Laravel", level: "core", logo: "laravel" },
+      { name: "Symfony components", level: "familiar", logo: "symfony", isMono: true },
+      { name: "React", level: "proficient", logo: "react" },
+      { name: "Next.js", level: "proficient", logo: "nextdotjs", isMono: true },
+      { name: "React Native", level: "proficient", logo: "react" },
+      { name: "Node.js", level: "proficient", logo: "nodejs" },
+      { name: "Express", level: "proficient", logo: "express", isMono: true },
+      { name: "Flask", level: "familiar", logo: "flask", isMono: true },
+      { name: "Tailwind CSS", level: "proficient", logo: "tailwindcss" },
+      { name: "Bootstrap", level: "proficient", logo: "bootstrap" },
+    ],
+  },
+  {
+    label: "Databases",
+    items: [
+      { name: "SQL Server", level: "core", logo: "microsoftsqlserver" },
+      { name: "Oracle", level: "core", logo: "oracle" },
+      { name: "MySQL", level: "core", logo: "mysql" },
+      { name: "PostgreSQL", level: "proficient", logo: "postgresql" },
+      { name: "Supabase", level: "proficient", logo: "supabase" },
+      { name: "MongoDB", level: "proficient", logo: "mongodb" },
+      { name: "SQLite", level: "familiar", logo: "sqlite" },
+      { name: "Firebase", level: "familiar", logo: "firebase" },
+    ],
+  },
+  {
+    label: "Servers & Cloud",
+    items: [
+      { name: "Microsoft Azure", level: "core", logo: "azure" },
+      { name: "Windows Server", level: "core", logo: "windows11" },
+      { name: "IIS", level: "core", glyph: "server" },
+      { name: "SSL/TLS", level: "core", glyph: "lock" },
+      { name: "Docker", level: "familiar", logo: "docker" },
+      { name: "Vercel", level: "proficient", logo: "vercel", isMono: true },
+      { name: "Cloudinary", level: "familiar", logo: "cloudinary", isMono: true },
+      { name: "Firebase Auth", level: "familiar", logo: "firebase" },
+      { name: "Google Sign-In", level: "proficient", logo: "google" },
+    ],
+  },
+  {
+    label: "Tools & Testing",
+    items: [
+      { name: "Git", level: "core", logo: "git" },
+      { name: "GitHub", level: "core", logo: "github", isMono: true },
+      { name: "CI pipelines (YAML)", level: "proficient", logo: "yaml" },
+      { name: "Postman", level: "core", logo: "postman" },
+      { name: "Insomnia", level: "proficient", logo: "insomnia" },
+      { name: "SSMS", level: "core", logo: "microsoftsqlserver" },
+      { name: "TOAD for Oracle", level: "core", logo: "oracle" },
+      { name: "MySQL Workbench", level: "core", logo: "mysql" },
+      { name: "Vitest", level: "proficient", logo: "vitest" },
+      { name: "Security Hardening", level: "proficient", glyph: "shield" },
+    ],
+  },
+  {
+    label: "AI",
+    items: [
+      { name: "Claude Code", level: "core", logo: "claude", isMono: true, tint: "#d97757" },
+      { name: "OpenAI Codex", level: "proficient", logo: "openai", isMono: true },
+      { name: "Gemini", level: "proficient", logo: "googlegemini", isMono: true, tint: "#8e75b2" },
+      { name: "OpenCode", level: "familiar", glyph: "terminal" },
+      { name: "Subagents", level: "proficient", glyph: "workflow" },
+      { name: "Agent skills", level: "proficient", glyph: "sparkles" },
+      { name: "MCP", level: "proficient", glyph: "plug" },
+      { name: "Gemini API", level: "proficient", logo: "googlegemini", isMono: true, tint: "#8e75b2" },
+      { name: "TensorFlow Lite", level: "familiar", logo: "tensorflow" },
+    ],
+  },
+];
+
+// Newest first.
+export const certifications: Certification[] = [
+  {
+    title: "Claude Academy: Claude Code in Action",
+    issuer: "Anthropic",
+    issuerLogo: "anthropic",
+    isIssuerLogoMono: true,
+    issued: "Dec 2026",
+    credentialId: "02dfafd1387da51dd35075fb31a97de1",
+    credentialUrl: "https://academy.claude.com/verify/02dfafd1387da51dd35075fb31a97de1",
+  },
+  {
+    title: "Claude Academy: Claude Code 101",
+    issuer: "Anthropic",
+    issuerLogo: "anthropic",
+    isIssuerLogoMono: true,
+    issued: "Dec 2026",
+    credentialId: "f4d263d8bc8a9f85fb1e5f03ba4cfc94",
+    credentialUrl: "https://academy.claude.com/verify/f4d263d8bc8a9f85fb1e5f03ba4cfc94",
+  },
+  {
+    title: "Claude Academy: Deploying Claude Enterprise with confidence: The five decisions that shape your rollout",
+    issuer: "Anthropic",
+    issuerLogo: "anthropic",
+    isIssuerLogoMono: true,
+    issued: "Dec 2026",
+    credentialId: "c66f9657053c4d423da056e4b5ccd7c5",
+    credentialUrl: "https://academy.claude.com/verify/c66f9657053c4d423da056e4b5ccd7c5",
+  },
+  // MongoDB University courses. Add credentialUrl from LinkedIn's "Show credential" to get a link.
+  {
+    title: "Securing MongoDB Self-Managed Networking",
+    issuer: "MongoDB",
+    issuerLogo: "mongodb",
+    issued: "Sep 2026",
+  },
+  {
+    title: "MongoDB Schema Design Optimization",
+    issuer: "MongoDB",
+    issuerLogo: "mongodb",
+    issued: "Sep 2026",
+  },
+  {
+    title: "Securing MongoDB Atlas Networking",
+    issuer: "MongoDB",
+    issuerLogo: "mongodb",
+    issued: "Sep 2026",
+  },
+  {
+    title: "CRUD Operations in MongoDB",
+    issuer: "MongoDB",
+    issuerLogo: "mongodb",
+    issued: "Sep 2026",
+  },
+  {
+    title: "MongoDB Schema Design Patterns and Anti-patterns",
+    issuer: "MongoDB",
+    issuerLogo: "mongodb",
+    issued: "Sep 2026",
+  },
+  {
+    title: "From Relational Model (SQL) to MongoDB’s Document Model",
+    issuer: "MongoDB",
+    issuerLogo: "mongodb",
+    issued: "Sep 2026",
+  },
 ];
 
 // Shown in the hero, the contact section and the terminal. Set isOpen to false to hide it everywhere.

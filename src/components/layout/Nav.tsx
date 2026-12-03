@@ -5,9 +5,11 @@ import { MobileMenu } from "./MobileMenu";
 
 const NAV_LINKS = [
   { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
   { label: "AI", href: "#ai" },
   { label: "Work", href: "#work" },
   { label: "Research", href: "#research" },
+  { label: "Certs", href: "#certifications" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -16,7 +18,7 @@ export function Nav() {
     <header id="site-header" className="fixed inset-x-0 top-3 z-(--z-nav) px-3">
       <nav
         aria-label="Primary"
-        className="relative mx-auto flex max-w-3xl items-center justify-between gap-2 rounded-full border border-line bg-ink/70 py-1 pr-1 pl-2 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.8)] backdrop-blur-xl"
+        className="relative mx-auto flex max-w-4xl items-center justify-between gap-2 rounded-full border border-line bg-ink/70 py-1 pr-1 pl-2 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.8)] backdrop-blur-xl"
       >
         <a href="#top" className="inline-flex min-h-11 items-center rounded-full px-3 font-display text-base font-semibold">
           {profile.shortName}
@@ -26,7 +28,7 @@ export function Nav() {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="inline-flex min-h-11 items-center rounded-full px-3.5 transition-colors hover:bg-surface-raised hover:text-paper"
+                className="inline-flex min-h-11 items-center rounded-full px-3 transition-colors lg:px-3.5 hover:bg-surface-raised hover:text-paper"
               >
                 {link.label}
               </a>

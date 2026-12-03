@@ -116,7 +116,7 @@ function experienceLines(): TerminalLine[] {
 }
 
 function skillsLines(): TerminalLine[] {
-  const skills = Object.fromEntries(skillGroups.map((group) => [group.label.toLowerCase(), group.items]));
+  const skills = Object.fromEntries(skillGroups.map((group) => [group.label.toLowerCase(), group.items.map((skill) => skill.name)]));
   return [pre(JSON.stringify(skills, null, 2))];
 }
 

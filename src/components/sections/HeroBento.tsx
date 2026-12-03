@@ -13,7 +13,7 @@ import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { useDevMode } from "@/features/dev-mode/DevModeProvider";
 import { freelance, portrait, profile, skillGroups, socialLinks } from "@/content/profile";
 
-const ALL_SKILLS = skillGroups.flatMap((group) => group.items);
+const ALL_SKILLS = skillGroups.flatMap((group) => group.items.map((skill) => skill.name));
 const SKILLS_HALF = Math.ceil(ALL_SKILLS.length / 2);
 
 // Tiles enter one after another.
