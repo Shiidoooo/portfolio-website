@@ -327,6 +327,15 @@ export const certifications: Certification[] = [
     credentialId: "f5b9cbd25e2be94ad054a0fc81e3b486",
     credentialUrl: "https://academy.claude.com/verify/f5b9cbd25e2be94ad054a0fc81e3b486",
   },
+  {
+    title: "Claude Academy: Building effective human-agent teams (beta)",
+    issuer: "Anthropic",
+    issuerLogo: "anthropic",
+    isIssuerLogoMono: true,
+    issued: "Dec 2026",
+    credentialId: "abd8d48bd380859d8cbd503018f0ca7f",
+    credentialUrl: "https://academy.claude.com/verify/abd8d48bd380859d8cbd503018f0ca7f",
+  },
   // MongoDB University skill badges, verified on Credly.
   {
     title: "Securing MongoDB Self-Managed Networking",
