@@ -79,6 +79,7 @@ export type Certification = {
   issuerLogo: string; // file name in public/logos
   isIssuerLogoMono?: boolean; // single-colour logo, drawn as a mask
   issued: string;
+  expires?: string;
   credentialId?: string;
   credentialUrl?: string;
 };
@@ -335,6 +336,16 @@ export const certifications: Certification[] = [
     issued: "Dec 2026",
     credentialId: "abd8d48bd380859d8cbd503018f0ca7f",
     credentialUrl: "https://academy.claude.com/verify/abd8d48bd380859d8cbd503018f0ca7f",
+  },
+  {
+    title: "AI Foundations",
+    issuer: "OpenAI",
+    issuerLogo: "openai",
+    isIssuerLogoMono: true,
+    issued: "Dec 2026",
+    expires: "Jun 2027",
+    credentialId: "202503763",
+    credentialUrl: "https://oaiacademy.credential.net/8c5b98ef-f384-4b46-8d73-c26f52b54f92",
   },
   // MongoDB University skill badges, verified on Credly.
   {

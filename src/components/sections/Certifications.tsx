@@ -13,7 +13,7 @@ export function Certifications() {
         <SectionHeading
           kicker="certifications"
           titleId="certifications-title"
-          description={`${certifications.length} credentials so far, from Anthropic's Claude Academy and MongoDB University.`}
+          description={`${certifications.length} credentials so far, from Anthropic's Claude Academy, OpenAI Academy and MongoDB University.`}
         >
           Licenses &amp; <span className="font-serif font-normal text-accent italic">certifications</span>
         </SectionHeading>
@@ -38,6 +38,7 @@ export function Certifications() {
                   <p className="inline-flex items-center gap-2 font-mono text-xs text-accent">
                     <CalendarDays aria-hidden="true" className="size-4" />
                     Issued {certification.issued}
+                    {certification.expires && <span className="text-muted">· Expires {certification.expires}</span>}
                   </p>
 
                   {certification.credentialUrl && (
