@@ -309,42 +309,48 @@ export const certifications: Certification[] = [
     credentialId: "c66f9657053c4d423da056e4b5ccd7c5",
     credentialUrl: "https://academy.claude.com/verify/c66f9657053c4d423da056e4b5ccd7c5",
   },
-  // MongoDB University courses. Add credentialUrl from LinkedIn's "Show credential" to get a link.
+  // MongoDB University skill badges, verified on Credly.
   {
     title: "Securing MongoDB Self-Managed Networking",
     issuer: "MongoDB",
     issuerLogo: "mongodb",
     issued: "Sep 2026",
+    credentialUrl: "https://www.credly.com/badges/7d0b89b5-fa4d-49d9-ae22-ddc60c3e7f03/public_url",
   },
   {
     title: "MongoDB Schema Design Optimization",
     issuer: "MongoDB",
     issuerLogo: "mongodb",
     issued: "Sep 2026",
+    credentialUrl: "https://www.credly.com/badges/a7d3fa3b-3db7-4533-ae50-c53387c783cd/public_url",
   },
   {
     title: "Securing MongoDB Atlas Networking",
     issuer: "MongoDB",
     issuerLogo: "mongodb",
     issued: "Sep 2026",
+    credentialUrl: "https://www.credly.com/badges/c0a9b76a-5d9e-4036-853b-98aca919bc5c/public_url",
   },
   {
     title: "CRUD Operations in MongoDB",
     issuer: "MongoDB",
     issuerLogo: "mongodb",
     issued: "Sep 2026",
+    credentialUrl: "https://www.credly.com/badges/1747e8c6-af85-4410-8af9-2c346324ec49/public_url",
   },
   {
     title: "MongoDB Schema Design Patterns and Anti-patterns",
     issuer: "MongoDB",
     issuerLogo: "mongodb",
     issued: "Sep 2026",
+    credentialUrl: "https://www.credly.com/badges/f9f14049-9ce8-419d-84b4-a384ebd9a11b/public_url",
   },
   {
     title: "From Relational Model (SQL) to MongoDB’s Document Model",
     issuer: "MongoDB",
     issuerLogo: "mongodb",
     issued: "Sep 2026",
+    credentialUrl: "https://www.credly.com/badges/9794680d-535b-4cfc-9c30-f83c086475c5/public_url",
   },
 ];
 
