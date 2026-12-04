@@ -18,7 +18,7 @@ export function Certifications() {
           Licenses &amp; <span className="font-serif font-normal text-accent italic">certifications</span>
         </SectionHeading>
 
-        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-3 min-[112rem]:grid-cols-4">
           {certifications.map((certification, index) => (
             <li key={certification.title}>
               <Reveal className="h-full" delay={(index % 3) * 0.08}>

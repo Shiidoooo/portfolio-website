@@ -57,14 +57,14 @@ export function HeroBento() {
             <div className="flex flex-col gap-5">
               <h1
                 id="hero-title"
-                className="font-display text-[clamp(3rem,7vw,5.5rem)] leading-[0.95] font-semibold tracking-tight"
+                className="font-display text-[clamp(3rem,7vw,5.5rem)] leading-[0.95] min-[112rem]:text-[6.75rem] font-semibold tracking-tight"
               >
                 Hi, I&apos;m Josh.
                 <span className="mt-1 block bg-linear-to-r from-accent via-[#9be59a] to-teal light:via-[#2f7d3a] bg-clip-text pb-1 font-serif text-[0.62em] leading-tight font-normal tracking-normal text-transparent italic">
                   Full-stack developer.
                 </span>
               </h1>
-              <p className="max-w-lg text-base leading-relaxed text-paper/70 md:text-lg">{profile.intro}</p>
+              <p className="max-w-lg text-base leading-relaxed text-paper/70 md:text-lg min-[112rem]:max-w-xl min-[112rem]:text-xl">{profile.intro}</p>
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -117,7 +117,7 @@ export function HeroBento() {
 
         {/* Portrait + right now */}
         <motion.div {...tileMotion(2)} className="lg:row-span-2">
-          <SpotlightCard className="group relative h-full min-h-[26rem] md:min-h-96 lg:min-h-[34rem]">
+          <SpotlightCard className="group relative h-full min-h-[26rem] md:min-h-96 lg:min-h-[34rem] min-[112rem]:min-h-[40rem]">
             <Image
               src={portrait.src}
               alt={portrait.alt}

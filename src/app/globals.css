@@ -90,6 +90,15 @@
   @media (width >= 48rem) {
     padding-inline: 2rem;
   }
+
+  /* Use the extra room on big monitors instead of leaving wide empty margins. */
+  @media (width >= 96rem) {
+    max-width: 88rem;
+  }
+
+  @media (width >= 112rem) {
+    max-width: 98rem;
+  }
 }
 
 /* In the base layer so Tailwind utilities (e.g. outline-none) can override them. */

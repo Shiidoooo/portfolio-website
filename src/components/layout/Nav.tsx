@@ -18,7 +18,7 @@ export function Nav() {
     <header id="site-header" className="fixed inset-x-0 top-3 z-(--z-nav) px-3">
       <nav
         aria-label="Primary"
-        className="relative mx-auto flex max-w-4xl items-center justify-between gap-2 rounded-full border border-line bg-ink/70 py-1 pr-1 pl-2 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.8)] backdrop-blur-xl"
+        className="relative mx-auto flex max-w-4xl items-center min-[112rem]:max-w-5xl justify-between gap-2 rounded-full border border-line bg-ink/70 py-1 pr-1 pl-2 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.8)] backdrop-blur-xl"
       >
         <a href="#top" className="inline-flex min-h-11 items-center rounded-full px-3 font-display text-base font-semibold">
           {profile.shortName}
