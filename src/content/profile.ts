@@ -367,6 +367,16 @@ export const certifications: Certification[] = [
     credentialId: "202619659",
     credentialUrl: "https://oaiacademy.credential.net/ed6c6b33-fbd2-458b-ad2c-9963442a788c",
   },
+  {
+    title: "Agents and Workflows",
+    issuer: "OpenAI",
+    issuerLogo: "openai",
+    isIssuerLogoMono: true,
+    issued: "Dec 2026",
+    expires: "Jun 2027",
+    credentialId: "202631847",
+    credentialUrl: "https://oaiacademy.credential.net/7283ff08-f2d4-47c8-9d09-dfd860d18d4e",
+  },
   // MongoDB University skill badges, verified on Credly.
   {
     title: "Securing MongoDB Self-Managed Networking",
