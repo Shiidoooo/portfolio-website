@@ -5,6 +5,7 @@ import {
   about,
   aiIntro,
   aiPillars,
+  certifications,
   freelance,
   journey,
   profile,
@@ -86,7 +87,7 @@ function emailOptions(): TerminalLine[] {
   ];
 }
 
-const FILES = ["about.md", "projects/", "experience.log", "research.md", "skills.json", "contact.txt", "resume.pdf"];
+const FILES = ["about.md", "projects/", "experience.log", "research.md", "skills.json", "certs.txt", "contact.txt", "resume.pdf"];
 
 function findProject(name: string | undefined) {
   if (!name) return null;
@@ -115,9 +116,40 @@ function experienceLines(): TerminalLine[] {
   ]);
 }
 
+// Grouped by level so the JSON reads like the Skills section: core, then proficient, then familiar.
 function skillsLines(): TerminalLine[] {
-  const skills = Object.fromEntries(skillGroups.map((group) => [group.label.toLowerCase(), group.items.map((skill) => skill.name)]));
+  const levels = ["core", "proficient", "familiar"] as const;
+  const skills = Object.fromEntries(
+    skillGroups.map((group) => [
+      group.label.toLowerCase(),
+      Object.fromEntries(
+        levels
+          .map((level) => [level, group.items.filter((skill) => skill.level === level).map((skill) => skill.name)] as const)
+          .filter(([, names]) => names.length > 0),
+      ),
+    ]),
+  );
   return [pre(JSON.stringify(skills, null, 2))];
+}
+
+function certificationLines(): TerminalLine[] {
+  const issuers = [...new Set(certifications.map((certification) => certification.issuer))];
+  return [
+    text(`${certifications.length} certifications`, "accent"),
+    ...issuers.flatMap((issuer) => [
+      blank(),
+      text(issuer, "accent"),
+      ...certifications
+        .filter((certification) => certification.issuer === issuer)
+        .flatMap((certification) => {
+          const dates = `issued ${certification.issued}${certification.expires ? `, expires ${certification.expires}` : ""}`;
+          const title = certification.title.replace(/^Claude Academy: /, "");
+          return certification.credentialUrl
+            ? [link(`${title} (${dates})`, certification.credentialUrl)]
+            : [pre(`  ${title} (${dates})`)];
+        }),
+    ]),
+  ];
 }
 
 function researchLines(): TerminalLine[] {
@@ -261,6 +293,8 @@ const COMMANDS: CommandDefinition[] = [
           return output(experienceLines());
         case "skills.json":
           return output(skillsLines());
+        case "certs.txt":
+          return output(certificationLines());
         case "contact.txt":
           return output(contactLines());
         case "research.md":
@@ -310,6 +344,13 @@ const COMMANDS: CommandDefinition[] = [
     description: "what I work with",
     isSecret: false,
     run: () => output(skillsLines()),
+  },
+  {
+    name: "certs",
+    usage: "certs",
+    description: "my certifications",
+    isSecret: false,
+    run: () => output(certificationLines()),
   },
   {
     name: "contact",
@@ -447,6 +488,8 @@ const ALIASES: Record<string, string> = {
   hey: "hello",
   "?": "help",
   hire: "freelance",
+  certifications: "certs",
+  certificates: "certs",
 };
 
 const ALIAS_ARGS: Record<string, string[]> = {
@@ -463,7 +506,7 @@ const GREETING: CommandDefinition = {
 
 const COMMAND_INDEX = new Map([...COMMANDS, GREETING].map((command) => [command.name, command]));
 
-export const SUGGESTED_COMMANDS = ["help", "whoami", "ls projects", "ai", "freelance", "git log", "research", "skills", "contact", "sudo hire josh", "exit"];
+export const SUGGESTED_COMMANDS = ["help", "whoami", "ls projects", "ai", "freelance", "git log", "research", "skills", "certs", "contact", "sudo hire josh", "exit"];
 
 export function getBootLines(): TerminalLine[] {
   return [
