@@ -4,7 +4,7 @@ import { ArrowDown, Briefcase, FileText, MapPin } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import { LocalTime } from "@/components/layout/LocalTime";
-import { GourdScanner } from "@/components/scene/GourdScanner";
+import { AgentCore } from "@/components/scene/AgentCore";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { EmailMenu } from "@/components/ui/EmailMenu";
@@ -30,7 +30,7 @@ export function HeroBento() {
 
   return (
     <section id="top" aria-labelledby="hero-title" className="page-gutter pt-24 pb-4 md:pt-28 md:pb-6">
-      <div className="grid auto-rows-[minmax(10rem,auto)] grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid auto-rows-[minmax(10rem,auto)] grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-[1fr_1fr_0.95fr_1.15fr]">
         {/* Intro */}
         <motion.div {...tileMotion(0)} className="md:col-span-2 lg:row-span-2">
           <SpotlightCard className="flex h-full flex-col justify-between gap-10 p-6 md:p-9">
@@ -108,23 +108,23 @@ export function HeroBento() {
           </SpotlightCard>
         </motion.div>
 
-        {/* 3D gourd: a dark "screen" in both themes, since the particles glow on black. */}
+        {/* 3D agent core: a dark "screen" in both themes, since the cel-shaded scene is tuned for black. */}
         <motion.div {...tileMotion(1)} data-theme="dark" className="lg:row-span-2">
-          <SpotlightCard className="h-full bg-surface bg-[radial-gradient(ellipse_at_center,rgb(58_214_181/0.12),transparent_70%)]">
-            <GourdScanner />
+          <SpotlightCard className="h-full bg-surface bg-[radial-gradient(ellipse_at_center,rgb(194_236_92/0.14),rgb(58_214_181/0.05)_45%,transparent_75%)]">
+            <AgentCore />
           </SpotlightCard>
         </motion.div>
 
         {/* Portrait + right now */}
         <motion.div {...tileMotion(2)} className="lg:row-span-2">
-          <SpotlightCard className="group relative h-full min-h-[22rem] md:min-h-80">
+          <SpotlightCard className="group relative h-full min-h-[26rem] md:min-h-96 lg:min-h-[34rem]">
             <Image
               src={portrait.src}
               alt={portrait.alt}
               fill
               priority
-              sizes="(min-width: 1024px) 20vw, (min-width: 768px) 50vw, 100vw"
-              className="object-cover object-[65%_12%] brightness-90 grayscale-[30%] transition duration-700 group-hover:scale-[1.03] group-hover:brightness-100 group-hover:grayscale-0"
+              sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+              className="object-cover object-[62%_15%] transition duration-700 group-hover:scale-[1.04]"
             />
             <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-ink via-ink/30 via-25% to-transparent to-50%" />
             <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-5">

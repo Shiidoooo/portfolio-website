@@ -2,7 +2,7 @@
 
 /* Design tokens. Dark is the signature look; light mode exists for readability.
    The token sets sit on [data-theme] (not only <html>) so an element can opt back
-   into dark: the 3D gourd, project art and terminal are tuned for a dark canvas. */
+   into dark: the 3D agent core, project art and terminal are tuned for a dark canvas. */
 :root,
 [data-theme="dark"] {
   --color-ink: #070807;
@@ -197,6 +197,17 @@
 }
 
 /* A faint horizon glow at the top of the page, under the stars. */
+/* Anime "power up" speed lines behind the hero agent core, shown on hover. */
+.speed-lines {
+  background: repeating-conic-gradient(from 0deg at 50% 50%, rgb(var(--accent-rgb) / 0.22) 0deg 0.7deg, transparent 0.7deg 7deg);
+  mask-image: radial-gradient(circle at 50% 50%, transparent 22%, black 60%);
+  animation: speed-lines-spin 9s linear infinite;
+}
+
+@keyframes speed-lines-spin {
+  to { rotate: 360deg; }
+}
+
 .sky-glow {
   background: radial-gradient(ellipse 90% 55% at 50% -10%, rgb(var(--accent-rgb) / 0.07), transparent 70%);
 }
@@ -470,7 +481,8 @@ html[data-glitching] #site-header {
   .border-beam,
   .pulse-dot,
   .crt-flicker,
-  .glitch-slices {
+  .glitch-slices,
+  .speed-lines {
     animation: none;
   }
 
